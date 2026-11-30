@@ -25,7 +25,7 @@ Este repositorio proporciona a los participantes materiales de consulta, comando
 Los materiales del curso se encuentran organizados de la siguiente manera:
 
 
-**[00_Técnicas y aplicaciones de la secuenciación masiva](https://github.com/Martinez-Gregorio-Hector/Curso_UJAT/tree/main/Presentaci%C3%B3nDiapositivas)**
+**[00_Técnicas y aplicaciones de la secuenciación masiva para el estudio del microbioma](https://github.com/Martinez-Gregorio-Hector/Curso_UJAT/tree/main/Presentaci%C3%B3nDiapositivas)**
 
 **30 de noviembre 2026. Dra Clara Estela Díaz Velásques y Dr. Felipe Vaca Paniagua**
 
