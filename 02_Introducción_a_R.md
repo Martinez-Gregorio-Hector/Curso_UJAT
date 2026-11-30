@@ -708,6 +708,247 @@ Versión completa:
 ggsave("plot/gatos.pdf", width = 4, height = 3)   # para publicar
 ggsave("plot/gatos.png", width = 4, height = 3, dpi = 300)  # para diapositiva
 
+### Opcional: el botón export
+
+En el panel **Plots** (abajo a la derecha) hay un botón **Export**.
+
+- **Save as image**: Guarda como PNG, JPG, etc.
+- **Save as PDF**: Guarda como PDF.
+- **Copy to clipboard**: Copia la imagen para pegarla en Word o PowerPoint.
+
+> **Ojo**: el botón solo funciona con gráficas que ya se dibujaron en el panel Plots. Si usaste `ggsave()`, la gráfica no aparece ahí necesariamente.
+
+### Gráficas de R base
+Si no usas ggplot2, la forma es distinta: abres un "dispositivo", dibujas y lo cierras.
+
+> ``` r
+> png("plot/gatos_base.png", width = 400, height = 300)
+> barplot(table(cats$Sex), col = "orange")
+> dev.off()
+> ```
+
+> `dev.off()` **es obligatorio**. Si lo olvidas, el archivo queda abierto y vacío.
+
+> Actividad (5 min)
+> Genera la gráfica de gatos con ggplot2.
+> Guárdala como `plot/gatos.png` con `dpi = 300`.
+> Guárdala también como `plot/gatos.pdf`.
+
+  > ``` r
+  > library(ggplot2)
+  > data(cats, package = "MASS")  
+  > # dir.create("plot")   # Sólo la primera vez, si ya existe avisa con un warning.
+  > p <- ggplot(cats, aes(x = Sex)) +
+  geom_bar(fill = "orange", color = "blue") +
+  theme_classic()
+  > ggsave("plot/gatos.png", plot = p, width = 6, height = 4, dpi = 300)
+  > ```
+
+<p align="center">
+<img width="1800" height="1200" alt="gatos" src="https://github.com/user-attachments/assets/d4afdd8b-836b-43cd-a9ea-27452121098e" />
+</p>
+
+> **Nota:** Intenta cambiar los colores de la gráfica y observa qué pasa.
+
+## 5. Introducción a ggplot2
+
+`ggplot2` es el paquete de gráficas más usado en R. Su lógica es distinta a la
+de otros programas: no dibujas "una gráfica", construyes una **por capas**.
+
+> **Lectura de apoyo:** capítulos 3 a 6 de
+> [Data Visualization with R](https://rkabacoff.github.io/datavis/IntroGGPLOT.html)
+> de Rob Kabacoff (gratuito y en línea). Para hoy basta el capítulo 3.
+
+### La gramática de las gráficas
+
+Toda gráfica en ggplot2 tiene tres piezas:
+
+1. **Datos**: el dataframe que vas a graficar.
+2. **Estética** (`aes`): qué columna va en qué eje, o qué columna controla el
+   color, el tamaño o la forma.
+3. **Geometría** (`geom_`): cómo se dibuja: barras, puntos, líneas, cajas.
+
+> ```r
+> ggplot(datos, aes(x = columna_x, y = columna_y)) +
+>   geom_algo()
+> ```
+
+El `+` **agrega capas**. Y cada capa se escribe en su propia línea.
+
+## Gráfica de barras
+
+> ```r
+> library(ggplot2)
+> ggplot(cats, aes(x = Sex)) +
+>  geom_bar(fill = "orange", color = "black") +
+>  theme_classic()
+
+Donde:
+- `ggplot(cats, ...)`: toma el datafrase `cats`.
+- `aes(x = Sex)`: pone la coluna `Sex` en el eje x.
+- `geom_bar()`: dibuja barras que cuentan cuántos hay en cada categoría.
+- `fill = "orange"`: relleno naranja.
+- `color = "black"`: borde negro.
+- `theme_classic()`: fondo blanco, sin cuadrícula.
+
+**Nota:** `fill` es el **relleno** y `color` es el **borde**. Si pones `color = "orange"`, solo se pinta el borde.
+
+<p align="center">
+<img width="768" height="768" alt="image" src="https://github.com/user-attachments/assets/7957df1b-0c7f-47b2-a341-daa9496f62f0" />
+</p>
+
+### Histograma
+
+Representación gráfica en forma de barras adyacentes que nos permite ver la distribución de una variable numérica agrupada en intervalos o clases.
+
+> ``` r
+> ggplot(cats, aes(x = Bwt)) +
+>   geom_histogram(bins = 15, fill = "steelblue", color = "white") +
+>   theme_classic()
+> ```
+
+`bins = 15` controla cuántas barras hay.
+
+<p align="center">
+<img width="768" height="768" alt="image" src="https://github.com/user-attachments/assets/e78c372f-2db1-410f-8837-cae41dfcfc3d" />
+</p>
+
+### Diagrama de dispersión
+
+Representación gráfica que usa coordenadas para mostrar la relación entre dos variables numéricas mediante puntos.
+
+> ``` r
+> ggplot(cats, aes(x = Bwt, y = Hwt)) +
+>   geom_point(color = "darkred", size = 2) +
+>   theme_classic()
+> ```
+
+<p align="center">
+<img width="474" height="378" alt="image" src="https://github.com/user-attachments/assets/bfc73d15-6796-4cd7-920f-2442e30e02af" />
+</p>
+
+### BoxPlot
+
+También conocido como diagrama de caja y bigotes, es una representación gráfica que permite comparar una variable numérica entre categorías.
+
+> ``` r
+> ggplot(cats, aes(x = Sex, y = Bwt)) +
+>   geom_boxplot(fill = "lightgreen") +
+>   theme_classic()
+> ```
+
+<p align="center">
+<img width="960" height="960" alt="image" src="https://github.com/user-attachments/assets/9ba955cf-b392-4728-a19f-53ec0f46c628" />
+</p>
+
+### Títulos y etiquetas
+
+Permiten identificar qué datos se están mostrando, qué miden los ejes y cuál es el valor de cada punto o cada barra.
+
+> ``` r
+>ggplot(cats, aes(x = Bwt, y = Hwt)) +
+>   geom_point(color = "darkred") +
+>   labs(
+>     title = "Peso corporal y peso del corazón",
+>     subtitle = "144 gatos domésticos",
+>     x = "Peso corporal (kg)",
+>     y = "Peso del corazón (g)"
+>   ) +
+>   theme_classic()
+> ```
+
+### Separar por categoría con `color`
+
+> ``` r
+> ggplot(cats, aes(x = Bwt, y = Hwt, color = Sex)) +
+>   geom_point(size = 2) +
+>   theme_classic()
+> ```
+
+`color = Sex` dentro de `aes()` le dice a ggplot2 que use la columna `Sex` para colorear. 
+**Fuera de `aes()`**: R recibe un valor literal y todos los puntos lo llevan.
+**Dentro de `aes()`**: R recibe una columna. Agrupa las filas por sus valores y asigna un color a cada grupo. 
+
+> geom_point(color = "red")     # todos rojos (tú lo decides)
+> geom_point(aes(color = Sex))  # un color por sexo (lo decide la columna)
+
+Para elegir tú los colores manualmente: `scale_color_manual()`
+
+> ``` r
+> ggplot(cats, aes(x = Bwt, y = Hwt, color = Sex)) +
+>   geom_point(size = 2) +
+>   scale_color_manual(values = c(F = "orange", M = "blue")) +
+>   theme_classic()
+> ```
+
+> **Actividad (10 min): Cuatro gráficas**
+> Con el dataframe cats, genera y guarda estas cuatro gráficas en plot/:
+> Todas con título y ejes etiquetados. Guárdalas con `ggsave()`.
+> 1. Barras: cuántos gatos hay de cada sexo.
+
+> ``` r
+>   p1 <- ggplot(cats, aes(x = Sex, fill = Sex)) +
+>    geom_bar() +
+>    labs(title = "Número de gatos por sexo",
+>         x = "Sexo", y = "Número de gatos") +
+>     theme_classic()
+>   ggsave("plot/01_barras_sexo.png", plot = p1, width = 6, height = 4, dpi = 300)
+>  ```
+
+<p align="center">
+<img width="1800" height="1200" alt="01_barras_sexo" src="https://github.com/user-attachments/assets/c9b4c441-6218-43d0-8b7d-b4239af1f275" />
+</p>
+
+> 2. Histograma: distribución del peso corporal (Bwt).
+
+> ``` r
+> pp2 <- ggplot(cats, aes(x = Bwt)) +
+>    geom_histogram(bins = 15, fill = "pink", color = "magenta") +
+>    labs(title = "Distribución del peso corporal de los gatos",
+>         x = "Peso corporal (kg)", y = "Frecuencia") +
+>    theme_classic()
+> ggsave("plot/02_histograma_bwt.png", plot = p2, width = 6, height = 4, dpi = 300)
+> ```
+
+<p align="center">
+<img width="1800" height="1200" alt="02_histograma_bwt" src="https://github.com/user-attachments/assets/ea8b38e8-ae32-4285-a69b-b0dad801457b" />
+</p>
+
+> 3. Dispersión: Bwt vs Hwt.
+
+> ``` r
+> p3 <- ggplot(cats, aes(x = Bwt, y = Hwt, color = Sex)) +
+>    geom_point(size = 2) +
+>    labs(title = "Distribución del peso corporal de los gatos",
+>          labs(title = "Peso corporal vs peso del corazón",
+>               x = "Peso corporal (kg)", y = "Peso del corazón (g)") +
+>    theme_classic()
+> ggsave("plot/03_dispersion_bwt_hwt.png", plot = p3, width = 6, height = 4, dpi = 300)
+> ```
+
+<p align="center">
+<img width="1800" height="1200" alt="03_dispersion_bwt_hwt" src="https://github.com/user-attachments/assets/01b619b1-6d36-4b8e-9a8b-56f90c4b1680" />
+</p>
+
+> 4. Boxplot: Bwt por Sex.
+
+> ``` r
+> p4 <- ggplot(cats, aes(x = Sex, y = Bwt, fill = Sex)) +
+>    geom_boxplot() +
+>    labs(title = "Peso corporal por sexo",
+>          labs(title = "Peso corporal vs peso del corazón",
+>               x = "Sexo", y = "Peso corporal (kg)") +
+>    theme_classic()
+> ggsave("plot/04_boxplot_bwt_sex.png", plot = p4, width = 6, height = 4, dpi = 300)
+> ```
+
+<p align="center">
+<img width="1800" height="1200" alt="04_boxplot_bwt_sex" src="https://github.com/user-attachments/assets/794675dc-a91a-4020-9d04-dcd4fec0f404" />
+</p>
+
+**Pregunta final:** ¿cuál de las cuatro te dice más sobre los datos? ¿Por qué?
+
+
 
 # minicurso_dic2020 > estructuras_de_datos > estructuras_de_datos.r
 # minicurso_feb_2021 > ggplot2_RMB 
