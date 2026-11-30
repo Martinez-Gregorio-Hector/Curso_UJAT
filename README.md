@@ -61,7 +61,7 @@ Aprenderás a utilizar QIIME2 para desarrollar flujos de trabajo bioinformático
 
 Aprenderás a utilizar el paquete microeco en R para el análisis ecológico del microbioma, explorando herramientas para evaluar la diversidad microbiana, identificar microorganismos diferencialmente abundantes, analizar patrones de composición y estructura de comunidades microbianas, e interpretar sus relaciones con variables ambientales o clínicas.
 
-**11 de diciembre 2026, Dr. Héctor Martínez Gregorio**
+**11 de diciembre 2026, Dr. Héctor Martínez Gregorio, Dra. Clara Estela Díaz Velásquez, Biól. Luis Enrique Romero Cruz y Biól. Julieta Aurora Morales Valdez**
 
 Trabajo final por equipo
 
