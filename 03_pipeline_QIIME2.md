@@ -1,11 +1,14 @@
 # Pipeline bioinformático para la identificación taxonómica de bacterias mediante QIIME 2
-   1. Estructura de los archivos fastq y calidad de las lecturas de secuenciación masiva
+
+Estructura del taller
+
+   1. Archivos fastq y calidad de las lecturas de secuenciación masiva
    2. Tema de estudio: cáncer colorrectal
    3. Descarga de archivos, análisis de calidad y ensamblado de lecturas
    4. Análisis con QIIME2 
    5. PICRUSt
       
-## 1. Estructura de los archivos fastq y calidad de las lecturas de secuenciación masiva
+## 1. Archivos fastq y calidad de las lecturas de secuenciación masiva
 
 ### Archivos fasta o formato de Pearson
 Antes de entender y analizar los archivos de la secuenciación masiva, vamos a revisar primero el formato **[fasta o Person](https://www.bioinformatics.nl/tools/crab_fasta.html)**
