@@ -1,4 +1,4 @@
-# Pipeline bioinformático para la identificación taxonómica de bacterias mediante QIIME 2
+# Pipeline bioinformático para la identificación taxonómica de bacterias mediante QIIME2
 
 Estructura del taller
 
