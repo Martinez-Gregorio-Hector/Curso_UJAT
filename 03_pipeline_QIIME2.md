@@ -27,6 +27,8 @@ Antes de entender y analizar los archivos de la secuenciación masiva, vamos a r
   <img src="https://github.com/Martinez-Gregorio-Hector/MetodosDeInvestigacionLabII_EcologiaFESIztacalaUNAM_2026/blob/main/PresentacionesEnClase_Bioinformatica/Figuras/Fastq2.png? raw=true" alt="shell" width="1000" height="600">
 </p>
 
+**Demostración con un archivo fastq**
+
 ### Encabezado del archivo fastq
 
 <p align="center">  
