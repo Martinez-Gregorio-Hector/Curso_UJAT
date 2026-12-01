@@ -777,7 +777,7 @@ qiime feature-table tabulate-seqs \
 
 **Visualización del feature table**
 
-Descargar el archivo **dada2_table.qzv** en la sección de [resultados](https://github.com/Martinez-Gregorio-Hector/Curso_UJAT/tree/main/Resultados/qzv) y visualizar con  **qiime2 view**. Nota: inspeccionar el archivo **dada2_table_v2.qzv**
+Descargar el archivo **dada2_table.qzv** en la sección de [resultados](https://github.com/Martinez-Gregorio-Hector/Curso_UJAT/tree/main/Resultados/qzv) y visualizar con  **qiime2 view**. 
 
 ```
 # Para ver el resumen de -Feature table-
