@@ -162,6 +162,9 @@ mv *fastq raw_data
 
 # Eliminar los archivos SRR para liberar espacio en el servidor
 rm -rf SRR*
+
+# Imprimir que ya terminó
+echo "done"
 ```
 
 Dale permiso a tu bash scripting usando 
