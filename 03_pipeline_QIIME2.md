@@ -494,9 +494,7 @@ Para activar y desactivar el ambiente **rachis-qiime2-2024.2** usamos los siguie
 
 ### Descarga de bases de datos SILVA
 
-Descargar la bases de datos de SILVA en la siguiente [liga](https://www.arb-silva.de/). 
-
-
+Antes de correr QIIME2 hay que descargar los [clasificadores: SILVA o Greengenes2](https://library.qiime2.org/data-resources?utm_source=chatgpt.com#qiime-2-2020-6-2021-2). O puedes descargar la bases de datos de SILVA en la siguiente [liga](https://www.arb-silva.de/). 
 
 ### Generación de archivo manifest.tsv y sample-metadata.txt
 
