@@ -906,7 +906,8 @@ qiime taxa barplot \
 
 ## Trabajo final (por equipo o individual)
 
-1. Instalar QIIME2 y PICRUSt
-2. Descargar los datos de **16S rRNA** de 20 muestras en la siguiente [liga](https://drive.google.com/drive/folders/1elHbMDToi6hYomYkTCgWX_sq_cKWrKGt?usp=sharing)
-3. Correr QIIME2 y PICURSt para generar los archivos qza, qzv y la predicción de las vías funcionales.
-4. Revisa [microeco](https://chiliubio.github.io/microeco_tutorial/) e instala las librerías que usaremos en la siguiente clase
+1. Instalar [miniconda](https://www.anaconda.com/download)
+2. Instalar QIIME2 y PICRUSt
+3. Descargar los datos de **16S rRNA** de 20 muestras en la siguiente [liga](https://drive.google.com/drive/folders/1elHbMDToi6hYomYkTCgWX_sq_cKWrKGt?usp=sharing)
+4. Correr QIIME2 y PICURSt para generar los archivos qza, qzv y la predicción de las vías funcionales.
+5. Revisa [microeco](https://chiliubio.github.io/microeco_tutorial/) e instala las librerías que usaremos en la siguiente clase
