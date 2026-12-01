@@ -788,26 +788,43 @@ qiime feature-table summarize \
     --o-summary qiime2/qzv/dada2_table.qzv
 ```
 
+**Clasificación taxonómica**
+
+Hasta ahora, hemos realizado análisis de diversidad  sobre los ASV; es decir, se ha evaluado la similitud entre muestras basándonos exclusivamente en las variantes de secuencia únicas observadas en cada una de ellas. En la mayoría de los experimentos, nos interesa conocer qué taxones microbianos están presentes —identificar los ASV y asignarles «nombres»—. 
+
+Para este análisis, se emplea un clasificador de aprendizaje automático (machine learning) de tipo «naive Bayes» previamente entrenado, diseñado para diferenciar los taxones presentes en el conjunto de referencia SILVA 144 (al 99 % de identidad). 
 
 
+```
+# Clasificación taxónomica de ASVs
+qiime feature-classifier classify-sklearn \
+  --i-classifier /home/lab13/Documents/Curso_UJAT/reference/silva-138-99-nb-classifier.qza \
+  --i-reads qiime2/qza/dada2_rep_set.qza \
+  --o-classification qiime2/qza/taxonomy-asv-gg138.qza
+```
 
+**Barra de clasificación taxonómica**
 
-
+```
+qiime taxa barplot \
+  --i-table qiime2/qza/dada2_table.qza \
+  --i-taxonomy qiime2/qza/taxonomy-asv-gg138.qza \
+  --m-metadata-file data/metadata.txt \
+  --o-visualization qiime2/qzv/taxa-barplots-asv.qzv
+```
 
 
 **Generación de un árbol filogenético para el análisis de la diversidad**
 
-El análisis en QIIME 2 permite el uso de árboles filogenéticos para calcular métricas de diversidad, tales como la diversidad filogenética de Faith (Faith’s Phylogenetic Diversity) y la distancia UniFrac. 
-
-Tiempo de ejecución: 2.98 horas
+El análisis en QIIME2 permite el uso de árboles filogenéticos para calcular métricas de diversidad, tales como la diversidad filogenética de Faith (Faith’s Phylogenetic Diversity) y la distancia UniFrac. 
 
 ```
-qiime fragment-insertion sepp \
-  --i-representative-sequences qiime2/qza/dada2_rep_set.qza \
-  --i-reference-database /home/lab13/Documents/Curso_UJAT/reference/sepp-refs-gg-13-8.qza \
-  --o-tree qiime2/qza/tree.qza \
-  --o-placements qiime2/qzv/tree_placements.qza \
-  --p-threads 20
+qiime phylogeny align-to-tree-mafft-fasttree \
+  --i-sequences qiime2/qza/dada2_rep_set.qza \
+  --o-alignment qiime2/qza/aligned-rep-seqs.qza \
+  --o-masked-alignment qiime2/qza/masked-aligned-rep-seqs.qza \
+  --o-tree qiime2/qza/unrooted-tree.qza \
+  --o-rooted-tree qiime2/qza/rooted-tree.qza
 ```
 
 **Rarefacción  y selección de una profundidad de rarefacción**
@@ -818,57 +835,17 @@ Aunque la profundidad de secuenciación en una muestra de microbioma no guarda u
 
 La rarefacción es un método de normalización basado en el submuestreo sin reemplazo, utilizado habitualmente para abordar el problema de la diferencia en la profundidad de secuenciación. Este proceso consta de dos etapas: primero, se eliminan de la tabla de características aquellas muestras que presentan una profundidad inferior al umbral de rarefacción establecido. A continuación, se realiza un submuestreo sin reemplazo de todas las muestras restantes hasta alcanzar la profundidad de secuenciación especificada. Seleccionar un umbral de rarefacción adecuado para los análisis de diversidad es un paso importante, aunque a veces complejo. 
 
-Tiempo de ejecución: 3.2 minutos
-
 ```
 qiime diversity alpha-rarefaction \
   --i-table qiime2/qza/dada2_table.qza \
+  --i-phylogeny qiime2/qza/rooted-tree.qza \
+  --p-max-depth 190000 \
   --m-metadata-file data/metadata.txt \
-  --o-visualization qiime2/qzv/alpha_rarefaction_curves.qzv \
-  --p-min-depth 10 \
-  --p-max-depth 90000
+  --o-visualization qiime2/qzv/alpha-rarefaction.qzv
 ```
 
 
-**Clasificación taxonómica**
 
-Hasta ahora, hemos realizado análisis de diversidad  sobre los ASV; es decir, se ha evaluado la similitud entre muestras basándonos exclusivamente en las variantes de secuencia únicas observadas en cada una de ellas. En la mayoría de los experimentos, nos interesa conocer qué taxones microbianos están presentes —identificar los ASV y asignarles «nombres»—. 
-
-Para este análisis, se emplea un clasificador de aprendizaje automático (machine learning) de tipo «naive Bayes» previamente entrenado, diseñado para diferenciar los taxones presentes en el conjunto de referencia SILVA 144 (al 99 % de identidad). 
-
-Tiempo de ejecución: 3.7 minutos
-
-```
-silva144=/home/lab13/Documents/Curso_UJAT/reference/SILVA_144_SSURef_NR99_uniform_classifier_V3V4-341f-806r.qza
-
-qiime feature-classifier classify-sklearn \
---i-classifier $silva144 \
---i-reads qiime2/qza/dada2_rep_set.qza \
---o-classification qiime2/qza/taxonomy.qza
-```
-
-**Taxonomía para visualización**
-
-Tiempo de ejecución: 48 segundos
-
-```
-qiime metadata tabulate \
---m-input-file qiime2/qza/taxonomy.qza \
---m-input-file qiime2/qza/dada2_rep_set.qza \
---o-visualization qiime2/qzv/taxonomy.qzv
-```
-
-**Barra de clasificación taxonómica**
-
-Tiempo de ejecución: 65 segundos
-
-```
-qiime taxa barplot \
-  --i-table qiime2/qza/dada2_table.qza \
-  --i-taxonomy qiime2/qza/taxonomy.qza \
-  --m-metadata-file data/metadata.txt \
-  --o-visualization qiime2/qzv/taxa-bar-plots.qzv
-```
 
 ## 5. PICRUSt
 
