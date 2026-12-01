@@ -1,4 +1,7 @@
 #!/bin/bash
+
+start=$(date +%s)
+
 ########################### DESCARGA DE ARCHIVOS ###########################
 # Descargamos la secuencia que vamos a utilizar
 prefetch --option-file SraAccList.txt
@@ -69,3 +72,9 @@ fastqc ensamblados/* -o QC_DespuesDelEnsamble/
 
 ### Correr MultiQC
 multiqc QC_DespuesDelEnsamble/ -o QC_DespuesDelEnsamble/
+
+end=`date +%s`
+runtime=$((end-start))
+echo 'run time = ' $runtime'(sec)'
+
+echo done ......
