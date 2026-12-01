@@ -553,9 +553,6 @@ do
     n=$(basename "$f" .assembled.fastq)
     echo -e "${n}\t$(basename "$f")"
 done >> data/metadata.txt
-
-# Teniendo 
-
 ```
 
 Vemos el contenido del archivo **metadata.txt** con **head data/metadata.txt**
