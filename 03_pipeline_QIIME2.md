@@ -707,8 +707,6 @@ Una vez que importaron los datos, podemos examinar su profundidad y su calidad c
 
 ### Control de calidad de las secuencias y feature table
 
-Tiempo de ejecución: 249.9 minutos (4.16 horas)
-
 ```
 qiime dada2 denoise-single \
   --i-demultiplexed-seqs qiime2/qza/demux_seqs.qza \
@@ -717,8 +715,7 @@ qiime dada2 denoise-single \
   --p-n-threads 20 \
   --o-denoising-stats qiime2/qza/dada2_stats.qza \
   --o-representative-sequences qiime2/qza/dada2_rep_set.qza \
-  --o-table qiime2/qza/dada2_table.qza \
-  --o-base-transition-stats qiime2/qza/base-transition-stats.qza
+  --o-table qiime2/qza/dada2_table.qza 
 ```
 
 Existen diversas formas de construir una tabla de características en QIIME 2. La primera decisión importante consiste en elegir entre trabajar con unidades taxonómicas operativas (OTU) o con variantes de secuencia de amplicones (ASV). Las OTU se han utilizado ampliamente en la investigación del microbioma desde mediados de la década de 2010; estas agrupan las secuencias en clústeres, ya sea mediante una base de datos de referencia o mediante un proceso *de novo*. 
@@ -734,7 +731,7 @@ Las ASV representan un desarrollo más reciente y ofrecen una mayor resolución 
 | Identificador  | ASV_1, ASV_2, etc.              | OTU_1, OTU_2, etc.         |
 
 
-QIIME 2 genera tres archivos principales:
+QIIME 2 genera tres archivos principales en el proceso de denoising:
 
 *   dada2_table.qza	
 
@@ -761,9 +758,9 @@ Es uno de los archivos más importantes del análisis de microbioma. Se utiliza 
 
 Descargar el archivo **dada2_stats.qzv** en la sección de [resultados](https://github.com/Martinez-Gregorio-Hector/Curso_UJAT/tree/main/Resultados/qzv) y visualizar con  **qiime2 view**
 
-Tiempo de ejecución: 34 segundos
 
 ```
+# Para ver los datos filtrados (denoising)
 qiime metadata tabulate \
   --m-input-file qiime2/qza/dada2_stats.qza  \
   --o-visualization qiime2/qzv/dada2_stats.qzv
@@ -773,9 +770,8 @@ qiime metadata tabulate \
 
 Descargar el archivo **dada2_rep_set.qzv** en la sección de [resultados](https://github.com/Martinez-Gregorio-Hector/Curso_UJAT/tree/main/Resultados/qzv) y visualizar con  **qiime2 view**
 
-Tiempo de ejecución: 66 segundos
-
 ```
+# Secuencias representativas
 qiime feature-table tabulate-seqs \
 --i-data qiime2/qza/dada2_rep_set.qza \
 --o-visualization qiime2/qzv/dada2_rep_set.qzv
@@ -785,15 +781,21 @@ qiime feature-table tabulate-seqs \
 
 Descargar el archivo **dada2_table.qzv** en la sección de [resultados](https://github.com/Martinez-Gregorio-Hector/Curso_UJAT/tree/main/Resultados/qzv) y visualizar con  **qiime2 view**. Nota: inspeccionar el archivo **dada2_table_v2.qzv**
 
-Tiempo de ejecución: 54 segundos
-
 ```
+# Para ver el resumen de -Feature table-
 qiime feature-table summarize \
     --i-table qiime2/qza/dada2_table.qza \
     --o-feature-frequencies qiime2/qza/feature-frequencies.qza \
     --o-sample-frequencies qiime2/qza/sample-frequencies.qza \
     --o-summary qiime2/qzv/dada2_table.qzv
 ```
+
+
+
+
+
+
+
 
 **Generación de un árbol filogenético para el análisis de la diversidad**
 
