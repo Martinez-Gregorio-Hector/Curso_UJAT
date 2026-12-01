@@ -397,7 +397,7 @@ fastqc ensamblados/* -o QC_DespuesDelEnsamble/
 multiqc QC_DespuesDelEnsamble/ -o QC_DespuesDelEnsamble/
 ```
 
-```
+El código completo para el análisis se encuentra en la siguiente [liga](https://github.com/Martinez-Gregorio-Hector/Curso_UJAT/blob/main/bin/01_Quality_CutAdapt_PEAR.sh)
 
 ## 4. Análisis con QIIME2
 
