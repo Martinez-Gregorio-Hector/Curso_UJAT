@@ -677,8 +677,6 @@ tail -f qiime2.out
 
 Consultar la importación de datos [adicionales](https://docs.qiime2.org/2024.10/tutorials/importing/#manifest-file)
 
-Tiempo de ejecución: 93.3 minutos (en una computadora de 128 G de RAM y 20 núcleos)
-
 ```
 mkdir -p qiime2/qzv qiime2/qza
 
