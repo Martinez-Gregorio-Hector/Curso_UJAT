@@ -704,11 +704,6 @@ qiime demux summarize \
 
 Una vez que importaron los datos, podemos examinar su profundidad y su calidad con el comando **qiime demux summarize**. En la carpeta de [resultados](https://github.com/Martinez-Gregorio-Hector/Curso_UJAT/tree/main/Resultados/qzv) podrás descargar el archivo **demux_seqs.qza** y visualizarlo con **qiime2 view**
 
-Tiempo de ejecución: 3.7 minutos 
-
-```
-
-```
 
 ### Control de calidad de las secuencias y feature table
 
