@@ -247,7 +247,9 @@ pwd
 # Abrir una terminal nueva para descargar el archivo multiqc_report.html
 scp -r lab13@XXX.XXXX.XXX.XXXX:/home/lab13/Documents/Curso_UJAT/MAGH/QC_AntesDelEnsamble/multiqc_report.html .
 ```
-**Actividad: evalúa la calidad de tus tres lecturas**
+**Actividad 1: evalúa la calidad de tus tres lecturas**
+
+**Actividad 2: evalúa la calidad de las 51 pacientes, para esta actividad descarga el archivo en la siguiente [liga](https://github.com/Martinez-Gregorio-Hector/Curso_UJAT/blob/main/Resultados/MultiQC/multiqc_report_AntesDelEnsamble.html)
 
 ### Ensambale de lecturas pareadas
 
