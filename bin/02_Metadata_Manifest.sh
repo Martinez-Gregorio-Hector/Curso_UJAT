@@ -1,4 +1,7 @@
 #!/bin/bash
+
+start=$(date +%s)
+
 ############################ MANIFEST ############################ 
 # Hacer una carpeta
 mkdir data
@@ -23,3 +26,10 @@ do
     n=$(basename "$f" _cutadapt.assembled.fastq)
     echo -e "${n}\t$(basename "$f")"
 done >> data/metadata.txt
+
+
+end=`date +%s`
+runtime=$((end-start))
+echo 'run time = ' $runtime'(sec)'
+
+echo done ......
