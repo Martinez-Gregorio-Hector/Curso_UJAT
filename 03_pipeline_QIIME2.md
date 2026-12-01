@@ -245,7 +245,7 @@ pwd
 /home/lab13/Documents/Curso_UJAT/MAGH/QC_AntesDelEnsamble
 
 # Abrir una terminal nueva para
-ssh lab13@XXX.XXXX.XXX.XXXX:/home/lab13/Documents/Curso_UJAT/MAGH/QC_AntesDelEnsamble/multiqc_report.html .
+scp -r lab13@XXX.XXXX.XXX.XXXX:/home/lab13/Documents/Curso_UJAT/MAGH/QC_AntesDelEnsamble/multiqc_report.html .
 ```
 
 
