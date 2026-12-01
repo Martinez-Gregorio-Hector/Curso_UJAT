@@ -484,7 +484,7 @@ Para activar y desactivar el ambiente **rachis-qiime2-2024.2** usamos los siguie
 
 ```
 ## Para activar
-(base) lab13@lab13-PowerEdge-R730:~/Documents/Curso_UJAT/HectorMartinez$ **conda activate rachis-qiime2-2024.2
+(base) lab13@lab13-PowerEdge-R730:~/Documents/Curso_UJAT/HectorMartinez$ conda activate rachis-qiime2-2024.2
 (rachis-qiime2-2024.2) lab13@lab13-PowerEdge-R730:~/Documents/Curso_UJAT/HectorMartinez$
 
 ## Para desactivar
