@@ -76,3 +76,9 @@ qiime diversity alpha-rarefaction \
   --p-max-depth 190000 \
   --m-metadata-file data/metadata.txt \
   --o-visualization qiime2/qzv/alpha-rarefaction.qzv
+
+end=`date +%s`
+runtime=$((end-start))
+echo 'run time = ' $runtime'(sec)'
+
+echo done ......
