@@ -63,7 +63,7 @@ Aprenderás a utilizar el paquete microeco en R para el análisis ecológico del
 
 **11 de diciembre 2026, Dr. Héctor Martínez Gregorio, Dra. Clara Estela Díaz Velásquez, Biól. Luis Enrique Romero Cruz y Biól. Julieta Aurora Morales Valdez**
 
-Trabajo final por equipo
+Trabajo final por equipo o indivudual
 
 ## Que necesitamos para este curso
 
