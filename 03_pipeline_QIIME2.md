@@ -249,7 +249,7 @@ scp -r lab13@XXX.XXXX.XXX.XXXX:/home/lab13/Documents/Curso_UJAT/MAGH/QC_AntesDel
 ```
 **Actividad 1: evalúa la calidad de tus tres lecturas**
 
-**Actividad 2: evalúa la calidad de las 51 pacientes, para esta actividad descarga el archivo en la siguiente [liga](https://github.com/Martinez-Gregorio-Hector/Curso_UJAT/blob/main/Resultados/MultiQC/multiqc_report_AntesDelEnsamble.html)
+**Actividad 2: evalúa la calidad de las 51 pacientes, para esta actividad descarga el archivo en la siguiente [liga](https://github.com/Martinez-Gregorio-Hector/Curso_UJAT/blob/main/Resultados/MultiQC/multiqc_report_AntesDelEnsamble.html)**
 
 ### iii) Ensambale de lecturas pareadas
 
