@@ -10,21 +10,6 @@
 * Buscar archivos (`find`) y texto dentro de archivos (`grep`).
 * Escribir y ejecutar un script de bash con un ciclo `for`.
 
-### Agenda sugerida
-
-| Tiempo | Tema |
-|---|---|
-| 0:00 – 0:20 | 1. Conceptos básicos: Linux, kernel, shell, sistema de archivos |
-| 0:20 – 0:30 | 2. Conexión al servidor |
-| 0:30 – 1:15 | 3. Navegación y manejo de archivos (Ejercicios 1 y 2) |
-| 1:15 – 1:25 | Descanso |
-| 1:25 – 1:55 | 4. Ver contenido, buscar y encadenar comandos (Ejercicio 3) |
-| 1:55 – 2:15 | 5. Variables, permisos y editores de texto |
-| 2:15 – 2:35 | 6. Scripts de bash y ciclo `for` (Ejercicio 4) |
-| 2:35 – 3:00 | 7. Ejercicio integrador |
-
----
-
 ## 1. Conceptos básicos
 
 ### ¿Qué es Linux?
