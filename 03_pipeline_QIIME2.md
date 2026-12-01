@@ -244,10 +244,10 @@ cd QC_AntesDelEnsamble/
 pwd
 /home/lab13/Documents/Curso_UJAT/MAGH/QC_AntesDelEnsamble
 
-# Abrir una terminal nueva para
+# Abrir una terminal nueva para descargar el archivo multiqc_report.html
 scp -r lab13@XXX.XXXX.XXX.XXXX:/home/lab13/Documents/Curso_UJAT/MAGH/QC_AntesDelEnsamble/multiqc_report.html .
 ```
-
+**Actividad: evalúa la calidad de tus tres lecturas**
 
 ### Ensambale de lecturas pareadas
 
