@@ -459,8 +459,8 @@ Instalar QIIME2 con conda
 
 ```
 conda env create \
-  --name rachis-qiime2-2026.10 \
-  --file https://raw.githubusercontent.com/qiime2/distributions/refs/heads/dev/2026.10/qiime2/released/rachis-qiime2-linux-64-conda.yml
+  --name rachis-qiime2-2024.2 \
+  --file https://raw.githubusercontent.com/qiime2/distributions/refs/heads/dev/2024.2/amplicon/released/qiime2-amplicon-ubuntu-latest-conda.yml
 ```
 
 Una vez que se ha instalado QIIME2, podemos verlo con el siguiente comando **env list**
@@ -472,19 +472,23 @@ conda env list
 #
 # * -> active
 # + -> frozen
-base                     /home/lab13/anaconda3
-rachis-qiime2-2026.10 *   /home/lab13/anaconda3/envs/rachis-qiime2-2026.10
+base                 *   /home/lab13/anaconda3
+bactopia                 /home/lab13/anaconda3/envs/bactopia
+picrust2                 /home/lab13/anaconda3/envs/picrust2
+rachis-qiime2-2024.10     /home/lab13/anaconda3/envs/rachis-qiime2-2024.10
+rachis-qiime2-2024.2     /home/lab13/anaconda3/envs/rachis-qiime2-2024.2
+rachis-qiime2-2026.10     /home/lab13/anaconda3/envs/rachis-qiime2-2026.10
 ```
 
-Para activar y desactivar el ambiente **rachis-qiime2-2026.10** usamos los siguientes comandos:
+Para activar y desactivar el ambiente **rachis-qiime2-2024.2** usamos los siguientes comandos:
 
 ```
 ## Para activar
-(base) lab13@lab13-PowerEdge-R730:~/Documents/Curso_UJAT/HectorMartinez$ **conda activate rachis-qiime2-2026.10
-(rachis-qiime2-2026.10) lab13@lab13-PowerEdge-R730:~/Documents/Curso_UJAT/HectorMartinez$
+(base) lab13@lab13-PowerEdge-R730:~/Documents/Curso_UJAT/HectorMartinez$ **conda activate rachis-qiime2-2024.2
+(rachis-qiime2-2024.2) lab13@lab13-PowerEdge-R730:~/Documents/Curso_UJAT/HectorMartinez$
 
 ## Para desactivar
-(rachis-qiime2-2026.10) lab13@lab13-PowerEdge-R730:~/Documents/Curso_UJAT/HectorMartinez$ conda deactivate
+(rachis-qiime2-2024.2) lab13@lab13-PowerEdge-R730:~/Documents/Curso_UJAT/HectorMartinez$ conda deactivate
 (base) lab13@lab13-PowerEdge-R730:~/Documents/Curso_UJAT/HectorMartinez$ 
 ```
 
