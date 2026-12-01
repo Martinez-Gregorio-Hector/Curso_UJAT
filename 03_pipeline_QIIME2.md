@@ -129,7 +129,7 @@ Para descargar los archivos fastq vamos a seguir este página [SRA](https://www.
 
 El instructor te proporcionara la dirección IP del servidor y la contraseña para que puedas ingresar. Solamente está permitido ingresar al servidor durante el curso. Vas a trabajar en el siguiente directorio: **/home/lab13/Documents/Curso_UJAT**. 
 
-Crear una carpeta con tu nombre, por ejemplo, HectorMartinez
+Crear una carpeta con tu nombre, por ejemplo, HectorMartinez o HMG. Ingresar a la carpeta creada
 
 **Primer paso**
 
