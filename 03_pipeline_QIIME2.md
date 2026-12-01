@@ -192,7 +192,7 @@ ls -lh raw_data/
 ## -rw-rw-r-- 1 lab13 lab13 115M Nov 10 21:18 SRR15018642_2.fastq
 ```
 
-### Evaluación de la calidad del llamado de bases: fastQC y Multiqc
+### ii) Evaluación de la calidad del llamado de bases: fastQC y Multiqc
 
 Si no tienes descargados estos programas, puedes seguir esta liga para su descarga: [FastQC](https://github.com/s-andrews/FastQC/tree/master) y [MultiQC](https://github.com/MultiQC/MultiQC)
 
@@ -251,7 +251,7 @@ scp -r lab13@XXX.XXXX.XXX.XXXX:/home/lab13/Documents/Curso_UJAT/MAGH/QC_AntesDel
 
 **Actividad 2: evalúa la calidad de las 51 pacientes, para esta actividad descarga el archivo en la siguiente [liga](https://github.com/Martinez-Gregorio-Hector/Curso_UJAT/blob/main/Resultados/MultiQC/multiqc_report_AntesDelEnsamble.html)
 
-### Ensambale de lecturas pareadas
+### iii) Ensambale de lecturas pareadas
 
 Una vez que evaluamos la calidad del llamado de bases de nuestros datos de secuenciación masiva. El siguiente paso es ensamblar la lectura sentido y antisentido antes de correr QIIME2 y lo hacemos con el programa [PEAR](https://academic.oup.com/bioinformatics/article/30/5/614/247231). Para descargar PEAR, consulta la siguiente [liga_de_descarga_pear](https://www.h-its.org/research/cme/software/#).
 
