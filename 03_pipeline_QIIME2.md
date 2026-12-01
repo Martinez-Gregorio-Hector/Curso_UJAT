@@ -561,9 +561,7 @@ Vemos el contenido del archivo **metadata.txt** con **head data/metadata.txt**
 head data/metadata.txt
 ```
 
-## 3. QIIME2
-
-[Tutoriales](https://docs.qiime2.org/2024.10/tutorials/pd-mice/) para QIIME2
+## QIIME2
 
 Hacer un bash scripting para correr QIIME2 con el editor de **vim qiime2.sh**, dentro del script copiar estos comandos.
 
