@@ -399,6 +399,8 @@ multiqc QC_DespuesDelEnsamble/ -o QC_DespuesDelEnsamble/
 
 El código completo para el análisis se encuentra en la siguiente [liga](https://github.com/Martinez-Gregorio-Hector/Curso_UJAT/blob/main/bin/01_Quality_CutAdapt_PEAR.sh)
 
+Puedes hacer un bash scripting con el nombre de **CalidadPEAR.sh**, dale permiso **chmod u+x CalidadPEAR.sh**. Puedes ejecutar en segundo plano con **nohup bash CalidadPEAR.sh > CalidadPEAR.out&**. Para ir monitoreando el progreso puedes usar **tail -f CalidadPEAR.out**
+
 ## 4. Análisis con QIIME2
 
 <p align="center">  
