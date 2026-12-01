@@ -844,10 +844,10 @@ qiime diversity alpha-rarefaction \
   --o-visualization qiime2/qzv/alpha-rarefaction.qzv
 ```
 
-
-
-
 ## 5. PICRUSt
+
+
+
 
 ## Trabajo final (por equipo o individual)
 
