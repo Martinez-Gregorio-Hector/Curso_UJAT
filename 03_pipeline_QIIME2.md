@@ -565,7 +565,7 @@ Puedes encontrar el código completo de la generación de metadata y manifest en
 
 ## QIIME2
 
-Hacer un bash scripting para correr QIIME2 con el editor de **vim qiime2.sh**, dentro del script copiar estos comandos.
+Hacer un bash scripting para correr QIIME2 con el editor de **vim qiime2.sh**, dentro del script copiar estos comandos o puedes descargarlo en esta [liga](https://github.com/Martinez-Gregorio-Hector/Curso_UJAT/blob/main/bin/03_QIIME2.sh)
 
 ```
 #!/bin/bash
@@ -578,7 +578,7 @@ mkdir -p qiime2/qzv qiime2/qza
 source "$(conda info --base)/etc/profile.d/conda.sh"
 
 # Activar entorno
-conda activate rachis-qiime2-2026.10
+conda activate rachis-qiime2-2024.2
 
 # Importar datos
 qiime tools import \
@@ -600,15 +600,14 @@ qiime dada2 denoise-single \
   --p-n-threads 20 \
   --o-denoising-stats qiime2/qza/dada2_stats.qza \
   --o-representative-sequences qiime2/qza/dada2_rep_set.qza \
-  --o-table qiime2/qza/dada2_table.qza \
-  --o-base-transition-stats qiime2/qza/base-transition-stats.qza
+  --o-table qiime2/qza/dada2_table.qza 
 
 # Para ver los datos filtrados (denoising)
 qiime metadata tabulate \
   --m-input-file qiime2/qza/dada2_stats.qza  \
   --o-visualization qiime2/qzv/dada2_stats.qzv
 
-# Para ver el resumen de -Feature table- PENDIENTE
+# Para ver el resumen de -Feature table-
 qiime feature-table summarize \
     --i-table qiime2/qza/dada2_table.qza \
     --o-feature-frequencies qiime2/qza/feature-frequencies.qza \
@@ -620,42 +619,33 @@ qiime feature-table tabulate-seqs \
 --i-data qiime2/qza/dada2_rep_set.qza \
 --o-visualization qiime2/qzv/dada2_rep_set.qzv
 
-# Generación de un árbol filogenético para el análisis de la diversidad
-qiime fragment-insertion sepp \
-  --i-representative-sequences qiime2/qza/dada2_rep_set.qza \
-  --i-reference-database /home/lab13/Documents/Curso_UJAT/reference/sepp-refs-gg-13-8.qza \
-  --o-tree qiime2/qza/tree.qza \
-  --o-placements qiime2/qzv/tree_placements.qza \
-  --p-threads 20
-
-# Rarefacción  y selección de una profundidad de rarefacción
-qiime diversity alpha-rarefaction \
-  --i-table qiime2/qza/dada2_table.qza \
-  --m-metadata-file data/metadata.txt \
-  --o-visualization qiime2/qzv/alpha_rarefaction_curves.qzv \
-  --p-min-depth 10 \
-  --p-max-depth 90000
-
-# Clasificación taxonómica
-silva144=/home/lab13/Documents/Curso_UJAT/reference/SILVA_144_SSURef_NR99_uniform_classifier_V3V4-341f-806r.qza
-
+# Clasificación taxónomica de ASVs
 qiime feature-classifier classify-sklearn \
---i-classifier $silva144 \
---i-reads qiime2/qza/dada2_rep_set.qza \
---o-classification qiime2/qza/taxonomy.qza
+  --i-classifier /home/lab13/Documents/Curso_UJAT/reference/silva-138-99-nb-classifier.qza \
+  --i-reads qiime2/qza/dada2_rep_set.qza \
+  --o-classification qiime2/qza/taxonomy-asv-gg138.qza
 
-# Taxonomia para visualización
-qiime metadata tabulate \
---m-input-file qiime2/qza/taxonomy.qza \
---m-input-file qiime2/qza/dada2_rep_set.qza \
---o-visualization qiime2/qzv/taxonomy.qzv
-
-# Barra de clasificación taxonómica
 qiime taxa barplot \
   --i-table qiime2/qza/dada2_table.qza \
-  --i-taxonomy qiime2/qza/taxonomy.qza \
+  --i-taxonomy qiime2/qza/taxonomy-asv-gg138.qza \
   --m-metadata-file data/metadata.txt \
-  --o-visualization qiime2/qzv/taxa-bar-plots.qzv
+  --o-visualization qiime2/qzv/taxa-barplots-asv.qzv
+
+# Filogenia
+qiime phylogeny align-to-tree-mafft-fasttree \
+  --i-sequences qiime2/qza/dada2_rep_set.qza \
+  --o-alignment qiime2/qza/aligned-rep-seqs.qza \
+  --o-masked-alignment qiime2/qza/masked-aligned-rep-seqs.qza \
+  --o-tree qiime2/qza/unrooted-tree.qza \
+  --o-rooted-tree qiime2/qza/rooted-tree.qza
+
+# Rarefaction
+qiime diversity alpha-rarefaction \
+  --i-table qiime2/qza/dada2_table.qza \
+  --i-phylogeny qiime2/qza/rooted-tree.qza \
+  --p-max-depth 190000 \
+  --m-metadata-file data/metadata.txt \
+  --o-visualization qiime2/qzv/alpha-rarefaction.qzv
 
 end=`date +%s`
 runtime=$((end-start))
