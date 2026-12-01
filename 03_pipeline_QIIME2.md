@@ -561,6 +561,8 @@ Vemos el contenido del archivo **metadata.txt** con **head data/metadata.txt**
 head data/metadata.txt
 ```
 
+Puedes encontrar el código completo de la generación de metadata y manifest en la siguiente [liga](https://github.com/Martinez-Gregorio-Hector/Curso_UJAT/blob/main/bin/02_Metadata_Manifest.sh)
+
 ## QIIME2
 
 Hacer un bash scripting para correr QIIME2 con el editor de **vim qiime2.sh**, dentro del script copiar estos comandos.
