@@ -846,7 +846,7 @@ qiime diversity alpha-rarefaction \
 
 ## 5. PICRUSt
 
-De los datos de microbioma podemos predecir [vías metabólicas](https://www.nature.com/articles/s41587-020-0548-6). Después del análisis con QIIME2 podemos exportar los datos para analizar vías funcionales. Puedes crear un bash scripting, darle los permisos y ejecutar los códigos.
+De los datos de microbioma podemos predecir [vías metabólicas](https://www.nature.com/articles/s41587-020-0548-6). Después del análisis con QIIME2 podemos exportar los datos para analizar vías funcionales. Puedes crear un bash scripting, darle los permisos y ejecutar los códigos. Los códigos también los encuentras en la carpeta de [bin](https://github.com/Martinez-Gregorio-Hector/Curso_UJAT/tree/main/bin)
 
 ```
 #!/bin/bash
@@ -875,6 +875,43 @@ runtime=$((end-start))
 echo 'run time = ' $runtime'(sec)'
 
 echo done ......
+```
+
+Las especificaciones para instalar PICRUSt viene en la siguiente [liga](https://github.com/picrust/picrust2/wiki/Installation). Para instalar PICRUSt tiene que instalar mamba primeramente con conda
+
+```
+# Instalar Mamba (si todavía no lo tienes)
+conda install -n base -c conda-forge mamba
+```
+
+Una vez instalado mamba, instalamos [PICRUSt)(https://github.com/picrust/picrust2/wiki/Installation). Corremos PICRUSt para la generación de los vías metabólicas
+
+```
+
+#!/bin/bash
+
+start=$(date +%s)
+
+#### Inicializar Mamba en la terminal actual
+
+eval "$(mamba shell hook --shell bash)"
+
+#### Activar mamba
+
+mamba activate picrust2
+
+picrust2_pipeline.py \
+  -s PICRUSt/picrust_sequences/dna-sequences.fasta \
+  -i PICRUSt/picrust_table/feature-table.biom \
+  -o picrust2_results \
+  -p 20
+
+end=`date +%s`
+runtime=$((end-start))
+echo 'run time = ' $runtime'(sec)'
+
+echo done ......
+
 ```
 
 ## Trabajo final (por equipo o individual)
