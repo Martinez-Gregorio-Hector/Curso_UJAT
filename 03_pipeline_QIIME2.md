@@ -846,8 +846,36 @@ qiime diversity alpha-rarefaction \
 
 ## 5. PICRUSt
 
+De los datos de microbioma podemos predecir [vías metabólicas](https://www.nature.com/articles/s41587-020-0548-6). Después del análisis con QIIME2 podemos exportar los datos para analizar vías funcionales. Puedes crear un bash scripting, darle los permisos y ejecutar los códigos.
+
+```
+#!/bin/bash
+
+start=$(date +%s)
+
+mkdir -p qiime2/qzv qiime2/qza
+
+# Inicializar Conda
+source "$(conda info --base)/etc/profile.d/conda.sh"
+
+# Activar entorno
+conda activate rachis-qiime2-2024.2
+
+qiime tools export \
+  --input-path qiime2/qza/dada2_table.qza \
+  --output-path PICRUSt/picrust_table
 
 
+qiime tools export \
+  --input-path qiime2/qza/dada2_rep_set.qza  \
+  --output-path PICRUSt/picrust_sequences
+
+end=`date +%s`
+runtime=$((end-start))
+echo 'run time = ' $runtime'(sec)'
+
+echo done ......
+```
 
 ## Trabajo final (por equipo o individual)
 
