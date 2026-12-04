@@ -917,11 +917,11 @@ Para elegir tú los colores manualmente: `scale_color_manual()`
 
 > ``` r
 > p3 <- ggplot(cats, aes(x = Bwt, y = Hwt, color = Sex)) +
->    geom_point(size = 2) +
->    labs(title = "Distribución del peso corporal de los gatos",
->          labs(title = "Peso corporal vs peso del corazón",
->               x = "Peso corporal (kg)", y = "Peso del corazón (g)") +
->    theme_classic()
+>  geom_point(size = 2) +
+>  labs(title = "Peso corporal vs peso del corazón",
+>       x = "Peso corporal (kg)",
+>       y = "Peso del corazón (g)") +
+>  theme_classic()
 > ggsave("plot/03_dispersion_bwt_hwt.png", plot = p3, width = 6, height = 4, dpi = 300)
 > ```
 
@@ -933,11 +933,11 @@ Para elegir tú los colores manualmente: `scale_color_manual()`
 
 > ``` r
 > p4 <- ggplot(cats, aes(x = Sex, y = Bwt, fill = Sex)) +
->    geom_boxplot() +
->    labs(title = "Peso corporal por sexo",
->          labs(title = "Peso corporal vs peso del corazón",
->               x = "Sexo", y = "Peso corporal (kg)") +
->    theme_classic()
+>  geom_boxplot() +
+>  labs(title = "Peso corporal por sexo",
+>       x = "Sexo",
+>       y = "Peso corporal (kg)") +
+>  theme_classic()
 > ggsave("plot/04_boxplot_bwt_sex.png", plot = p4, width = 6, height = 4, dpi = 300)
 > ```
 
