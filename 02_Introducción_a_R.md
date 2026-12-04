@@ -947,6 +947,112 @@ Para elegir tú los colores manualmente: `scale_color_manual()`
 
 **Pregunta final:** ¿cuál de las cuatro te dice más sobre los datos? ¿Por qué?
 
+### Análisis estadístico básico
+
+Ya sabemos describir datos y graficarlos. Ahora vamos a **responder preguntas**
+con esos datos: ¿los machos pesan más? ¿el peso corporal predice el peso del
+corazón? Este bloque usa el mismo `cats` de antes, así que no hay que importar
+nada nuevo.
+
+Todo análisis básico sigue el mismo camino:
+
+1. **Describir**: ¿cómo son mis datos? (media, desviación, rangos)
+2. **Comparar**: ¿dos grupos difieren? (prueba t)
+3. **Relacionar**: ¿dos variables van juntas? (correlación)
+4. **Modelar**: ¿puedo predecir una a partir de la otra? (regresión)
+
+### Estadística descriptiva
+
+> ``` r
+> mean(cats$Bwt)    # media del peso corporal
+> sd(cats$Bwt)      # desviación estándar
+> median(cats$Bwt)  # mediana
+> range(cats$Bwt)   # mínimo y máximo
+> ```
+
+¿Qué significa cada una?
+- Media: el promedio. 
+- Mediana: el valor de en medio. Resiste los extremos.
+- Desviación estándar: qué tan dispersos están los valores alrededor de la media. Chica = datos apretados; grande = datos regados.
+
+> Actividad: 
+> 1. ¿Cuál es el gato más pesado?
+> 2. ¿La media y la mediana de `Bwt` son parecidas? ¿Qué te dice eso?
+> 3. ¿Hay más machos o más hembras en el dataset?
+> **NOTA:** Revisar gráfica de barras.
+
+### Prueba T de Student
+
+La prueba t de Student compara las medias de dos grupos.
+¿El peso corporal `(Bwt)` difiere entre machos y hembras?
+
+> t.test(Bwt ~ Sex, data = cats)
+
+¿Qué hace cada parte?:
+- `Bwt ~ Sex`: se lee "Bwt según Sex". La variable antes de la ~ es la que se mide; la de después es la que define los grupos.
+- `data = cats`: de dónde salen las columnas. Así no hay que escribir `cats$Bwt` y `cats$Sex` por separado.
+
+> **NOTA:** Cómo interpretar el p-value: si p-value es menor a 0.05, se considera que la diferencia es estadísticamente significativa. Si es mayor, no hay evidencia suficiente para decir que los grupos difieren. No significa que sean iguales: significa que no lo podemos demostrar con estos datos.
+
+> Actividad
+> 1. ¿Qué grupo pesa más?
+> 2. ¿El p-valor es menor a 0.05?
+> 3. ¿La gráfica (boxplot) y la prueba dicen lo mismo? ¿Qué te dice la caja más alta?
+
+### Correlación
+
+La correlación mide el grado de relación entre dos variables numéricas, indicando cómo varía una variable cuando cambia la otra.
+¿Los gatos más pesados tienen el corazón más pesado?
+
+> cor(cats$Bwt, cats$Hwt)
+
+cor() devuelve un número entre -1 y 1:
+- Cerca de 1: cuando una sube, la otra sube (correlación positiva fuerte).
+- Cerca de 0: no hay relación lineal.
+- Cerca de -1: cuando una sube, la otra baja (correlación negativa fuerte).
+
+Para saber si esa correlación es significativa:
+
+> cor.test(cats$Bwt, cats$Hwt)
+
+> **NOTA:** Revisar gráfica de dispersión.
+
+### Regresión lineal
+
+La regresión lineal es un modelo que describe cómo cambia una variable cuando cambia otra, ajustando la recta que mejor pasa por los puntos.
+
+> modelo <- lm(Hwt ~ Bwt, data = cats)
+> summary(modelo)
+
+¿Qué hace cada parte?
+- `lm()` — linear model, modelo lineal.
+- `Hwt ~ Bwt`: se lee "Hwt en función de Bwt". `Hwt` es lo que quieres predecir (variable dependiente); `Bwt` es lo que usas para predecir (variable independiente).
+- `modelo <-: guarda el modelo en un objeto.
+
+Para obtener directamente los 3 datos que queremos analizar.
+
+> ```{r}
+> coef(modelo)                  # intercepto y pendiente
+> summary(modelo)$r.squared     # R cuadrado
+> ```
+
+La recta se describe con dos números(`coef(modelo))`:
+
+- **Pendiente** (el coeficiente de `Bwt`): cuánto sube `Hwt` por cada unidad de
+  `Bwt`.
+- **Intercepto**: el valor de `Hwt` cuando `Bwt` es 0. Es el arranque de la
+  recta, aunque un gato de 0 kg no exista.
+
+Significado de R²
+Indica qué porcentaje de la variación de una variable dependiente es explicada por las variables independientes del modelo. 
+
+> Si `Multiple R-squared` es 0.65, el peso corporal explica el **65%** de las
+diferencias en el peso del corazón. El otro 35% depende de otras cosas: raza,
+edad, alimentación, o simple variación individual.
+
+> Actividad:
+> 1. ¿Cuál es el R²? ¿Qué porcentaje de la variación explica?
+> 2. ¿La recta azul pasa por en medio de la nube de puntos?
 
 
 
