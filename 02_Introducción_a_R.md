@@ -677,7 +677,7 @@ La función base de R:
 Una gráfica que no guardaste no existe. Este bloque es corto pero se usa todas las veces que hagas un análisis.
 
 ### La forma recomendada: `ggsave()`
-Este `ggsave()` guarda la **última gráfic que dibujaste**. No necesitas decirle cuál.
+Este `ggsave()` guarda la **última gráfica que dibujaste**. No necesitas decirle cuál.
 
 > ```r
 > library(ggplot2)
