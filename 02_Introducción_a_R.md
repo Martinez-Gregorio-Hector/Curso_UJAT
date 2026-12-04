@@ -6,10 +6,8 @@
 
 R es el motor; RStudio es el tablero donde lo manejas. Necesitas los dos, y en ese orden: **primero R, después RStudio**. Si instalas RStudio sin R, no va a encontrar el motor.
 
-- R (versión más reciente): https://cran.itam.mx
-                          : https://cran.r-project.org/mirrors.html
-- RStudio Desktop (versión más reciente): https://posit.co/download/rstudio-desktop/
-
+- R (versión más reciente): https://cran.rstudio.com/
+- RStudio Desktop (versión más reciente): https://docs.posit.co/ide/user/download.html
 NOTA: De preferencia llegar a la sesión con R y RStudio instalados. 
 
 ### Misión de R
