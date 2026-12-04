@@ -1,0 +1,341 @@
+---
+title: "Curso_introduccion_R"
+author: "Julieta Aurora Morales Valdez"
+date: "2026-12-03"
+output: html_document
+---
+
+
+
+### Actividad 1: Mi primer script
+
+```{r}
+2 + 2
+"Hola, R"
+```
+
+### Actividad 2: Instalación de librerías
+
+Primero, sin cargar la librería, intentamos traer el dataset:
+
+```{r error=TRUE}
+data(cats)
+```
+
+Instalar el paquete (una vez).
+Cargar el paquete en esta sesión.
+Cargar el dataset `cats`: peso corporal y del corazón de 144 gatos.
+
+```{r}
+library(MASS)
+data(cats)
+```
+
+Abrir como hoja de cálculo. 
+
+```{r}
+View(cats)
+```
+
+Contar cuántos gatos hay de cada sexo.
+Observar qué tipo de objeto es y qué columnas tiene.
+
+```{r}
+table(cats$Sex)
+str(cats)
+```
+
+
+### Actividad 3: Primera gráfica
+
+Instalar el paquete (una vez).
+Cargar el paquete en esta sesión.
+
+```{r}
+library(ggplot2)
+```
+
+Preparar los datos.
+Añadir las barras y darle estilo.
+
+```{r}
+ggplot(cats, aes(x = Sex)) + 
+   geom_bar(fill = "orange", color = "black") + 
+   theme_classic()  
+  
+```
+
+Si quisiéramos que cada barra tenga un color distinto:
+
+```{r}
+ggplot(cats, aes(x = Sex, fill = Sex)) + 
+   geom_bar(color = "black") +
+   scale_fill_manual (values = c("orange", "blue")) +
+   theme_classic() 
+```
+
+
+### Actividad 4: Asignación de variables
+
+```{r}
+A <- 3
+B <- 125 
+Y <- 8
+```
+
+
+Ejemplo donde no se asigna una variable.
+
+```{r}
+4 + 6
+```
+
+Ejemplo de asignación de variable.
+
+```{r}
+var1 = 4 + 6 
+```
+
+### Actividad 5: Reglas de nombres de variables
+
+Ejemplos de nombres válidos para la asignación de variables.
+
+```{r}
+Factor_de_cambio <- 2
+x1 <- 32.5
+gen_reprimido <- "catB"
+condicion <- "WT"; curso2020 <- "IntroR"; x <- 25
+```
+
+### Actividad 6: R distingue entre mayúsculas y minúsculas
+
+R lo interpreta como 4 variables distintas.
+
+```{r}
+genoma <-"Enterobacterias"
+Genoma <-"ecoli"
+GENOMA <-"Klebsiella"
+GeNoMa <-"Geobacter"
+```
+
+### Actividad 7: Tipos de datos
+
+Ejemplos de int, float, boolean, chr
+
+```{r}
+Edad <- 18          
+LogFoldC <- 2.0075   
+resultado <- TRUE    
+geneName = "CRP"    
+```
+
+Para saber de qué tipo es un objeto, usa `class()`
+
+```{r}
+class(Edad)       
+class(resultado) 
+class(geneName)  
+```
+
+### Actividad 8: Valores perdidos
+
+Valores NA.
+
+```{r}
+x <- c(1, 2, NA, 4)
+
+is.na(x)               
+mean(x)                 
+mean(x, na.rm = TRUE)    
+```
+
+Cualquier operación que involucre a un valor perdido dará como resultado también NA.
+
+```{r}
+x <- c(1, 2, NA, 4)
+
+is.na(x)               
+mean(x)                 
+mean(x, na.rm = FALSE) 
+```
+
+¿Cómo saber cuántos faltan? Todo equivale a 1.
+
+```{r}
+sum(is.na(x))      
+
+```
+
+Para conocer la fracción de datos faltantes. 
+
+```{r}
+mean(is.na(x))  
+```
+
+### Actividad 9: Exportar a .csv
+
+```{r}
+library(MASS)
+data(cats)
+
+dir.create("data", showWarnings = FALSE)
+write.csv(cats, "data/cats.csv", row.names = FALSE)
+list.files("data")
+```
+
+Reconocer la ruta del proyecto.
+
+```{r}
+getwd()
+```
+Ver el contenido de `data`.
+
+```{r}
+list.files("data")
+```
+
+Leer el csv y guardarlo en el objeto `cats`.
+Mostrar las primeras filas y la estructura.
+
+```{r}
+cats <- read.csv("data/cats.csv")
+head(cats)
+str(cats)
+```
+
+Generar una copia. 
+
+```{r}
+write.csv(cats, "data/cats_copia.csv", row.names = FALSE)
+```
+
+### Actividad 10: Gráfica de gatos con ggplot2 y ggsave
+
+La gráfica debe encontrarse en la carpeta `plot`.
+
+```{r}
+library(ggplot2)
+data(cats, package = "MASS")  
+
+p <- ggplot(cats, aes(x = Sex)) + geom_bar(fill = "orange", color = "blue") +
+theme_classic()
+ggsave("plot/gatos.png", plot = p, width = 6, height = 4, dpi = 300)
+```
+
+### Actividad 11: 4 tipos de gráficas
+
+Barras: cuántos gatos hay de cada sexo.
+
+```{r}
+  p1 <- ggplot(cats, aes(x = Sex, fill = Sex)) +
+   geom_bar() +
+   labs(title = "Número de gatos por sexo",
+        x = "Sexo", y = "Número de gatos") +
+    theme_classic()
+  ggsave("plot/01_barras_sexo.png", plot = p1, width = 6, height = 4, dpi = 300)
+```
+
+Histograma: distribución del peso corporal (Bwt).
+
+```{r}
+p2 <- ggplot(cats, aes(x = Bwt)) +
+   geom_histogram(bins = 15, fill = "pink", color = "magenta") +
+   labs(title = "Distribución del peso corporal de los gatos",
+        x = "Peso corporal (kg)", y = "Frecuencia") +
+   theme_classic()
+ggsave("plot/02_histograma_bwt.png", plot = p2, width = 6, height = 4, dpi = 300)
+```
+
+Dispersión: Bwt vs Hwt.
+
+```{r}
+p3 <- ggplot(cats, aes(x = Bwt, y = Hwt, color = Sex)) +
+ geom_point(size = 2) +
+ labs(title = "Peso corporal vs peso del corazón",
+      x = "Peso corporal (kg)",
+      y = "Peso del corazón (g)") +
+ theme_classic()
+ggsave("plot/03_dispersion_bwt_hwt.png", plot = p3, width = 6, height = 4, dpi = 300)
+```
+
+Boxplot: Bwt vs Sex.
+
+```{r}
+p4 <- ggplot(cats, aes(x = Sex, y = Bwt, fill = Sex)) +
+ geom_boxplot() +
+ labs(title = "Peso corporal por sexo",
+      x = "Sexo",
+      y = "Peso corporal (kg)") +
+ theme_classic()
+ggsave("plot/04_boxplot_bwt_sex.png", plot = p4, width = 6, height = 4, dpi = 300)
+```
+
+### Actividad 12: Medidas de tendencia central y dispersión
+
+Para el peso corporal.
+
+```{r}
+mean(cats$Bwt)      
+median(cats$Bwt)   
+sd(cats$Bwt)       
+range(cats$Bwt)    
+```
+
+Para el peso del  corazón.
+
+```{r}
+mean(cats$Hwt)
+median(cats$Hwt)
+sd(cats$Hwt)
+range(cats$Hwt)
+```
+
+Número de gatos por sexo.
+
+```{r}
+table(cats$Sex)
+```
+
+### Prueba T de Student
+
+```{r}
+t.test(Bwt ~ Sex, data = cats)
+```
+
+### Correlación entre peso corporal y peso del corazón
+
+```{r}
+cor(cats$Bwt, cats$Hwt)
+```
+
+```{r}
+cor.test(cats$Bwt, cats$Hwt)
+```
+
+### Regresión lineal
+
+Primero el gráfico.
+
+```{r}
+ggplot(cats, aes(x = Bwt, y = Hwt)) +
+  geom_point(color = "darkred", alpha = 0.6) +
+  geom_smooth(method = "lm", color = "blue", se = TRUE) +
+  labs(title = "Regresión: peso del corazón sobre peso corporal",
+       x = "Peso corporal (kg)", y = "Peso del corazón (g)") +
+  theme_classic()
+ggsave("plot/04_boxplot_bwt_sex.png", plot = p4, width = 6, height = 4, dpi = 300)
+```
+
+
+```{r}
+modelo <- lm(Hwt ~ Bwt, data = cats)
+summary(modelo)
+```
+
+Obtener directamente los 3 datos que queremos analizar.
+
+```{r}
+coef(modelo)                  # intercepto y pendiente
+summary(modelo)$r.squared     # R cuadrado
+```
+
