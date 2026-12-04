@@ -929,7 +929,7 @@ Para elegir tú los colores manualmente: `scale_color_manual()`
 <img width="1800" height="1200" alt="03_dispersion_bwt_hwt" src="https://github.com/user-attachments/assets/01b619b1-6d36-4b8e-9a8b-56f90c4b1680" />
 </p>
 
-> 4. Boxplot: Bwt por Sex.
+> 4. Boxplot: Bwt vs Sex.
 
 > ``` r
 > p4 <- ggplot(cats, aes(x = Sex, y = Bwt, fill = Sex)) +
