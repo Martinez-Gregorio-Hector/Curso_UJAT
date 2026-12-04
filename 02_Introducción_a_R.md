@@ -738,9 +738,8 @@ Si no usas ggplot2, la forma es distinta: abres un "dispositivo", dibujas y lo c
   > library(ggplot2)
   > data(cats, package = "MASS")  
   > # dir.create("plot")   # Sólo la primera vez, si ya existe avisa con un warning.
-  > p <- ggplot(cats, aes(x = Sex)) +
-  geom_bar(fill = "orange", color = "blue") +
-  theme_classic()
+  > p <- ggplot(cats, aes(x = Sex)) + geom_bar(fill = "orange", color = "blue") +
+  > theme_classic()
   > ggsave("plot/gatos.png", plot = p, width = 6, height = 4, dpi = 300)
   > ```
 
