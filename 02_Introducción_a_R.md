@@ -1053,4 +1053,16 @@ edad, alimentación, o simple variación individual.
 > 2. ¿La recta azul pasa por en medio de la nube de puntos?
 
 
+# Información adicional
+
+[Introducción a estadística con R](https://bookdown.org/matiasandina/R-intro/)
+
+[R for Data Science](https://r4ds.had.co.nz/index.html)
+
+[Practical Statistics in Medicine with R](https://practical-stats-med-r.netlify.app/)
+
+[R y python - estadística](https://www.datanovia.com/learn/)
+
+
+
 
