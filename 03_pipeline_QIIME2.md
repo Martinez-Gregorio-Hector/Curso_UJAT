@@ -1,6 +1,6 @@
 # Pipeline bioinformático para la identificación taxonómica de bacterias mediante QIIME2
 
-Estructura del curso-taller
+Índice
 
    1. Archivos fastq y calidad de las lecturas de secuenciación masiva
    2. Tema de estudio: cáncer colorrectal
