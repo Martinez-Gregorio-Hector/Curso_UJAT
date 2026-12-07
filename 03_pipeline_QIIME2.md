@@ -391,7 +391,7 @@ Creamos un segundo bash scripting **Calidad2.sh**
 mkdir QC_DespuesDelEnsamble
 
 ### Correr FastQC
-fastqc ensamblados/* -o QC_DespuesDelEnsamble/
+fastqc ensamblados/* --outdir QC_DespuesDelEnsamble/
 
 ### Correr MultiQC
 multiqc QC_DespuesDelEnsamble/ -o QC_DespuesDelEnsamble/
