@@ -230,7 +230,7 @@ Hacemos el bash scripting con **vim** o **nano** y hacerlo ejecutable
 mkdir QC_AntesDelEnsamble
 
 ### Correr FastQC
-fastqc raw_data/* -o QC_AntesDelEnsamble/
+fastqc raw_data/* --outdir QC_AntesDelEnsamble/
 
 ### Correr MultiQC
 multiqc QC_AntesDelEnsamble/ -o QC_AntesDelEnsamble/
