@@ -1,0 +1,262 @@
+---
+title: "PICRUST"
+author: "Héctor"
+date: "2026-10-08"
+output: html_document
+---
+
+Liga de interés
+
+1. https://github.com/cafferychen777/ggpicrust2
+2. https://cafferychen777.github.io/ggpicrust2/index.html
+
+Cargamos las librerías que vamos a usar para la predicción funcional
+
+```{r}
+library(ggpicrust2)
+library(dplyr)
+library(readr)
+library(tibble)
+library(ggplot2)
+library(tidyverse)
+library(ComplexHeatmap)
+```
+
+
+Cargamos la metadata (el que usamos en qiime2 o puedes generar otro archivo si lo crees conveniente)
+
+```{r}
+metadata <- read.delim("../data/metadata.txt", row.names=1)
+str(metadata)
+table(metadata$group)
+View(metadata)
+```
+
+Cargamos el archivo de salidad de PICRUSt (pred_metagenome_unstrat.tsv.gz, base de datos KEGG Orthology)
+
+KEGG (Kyoto Encyclopedia of Genes and Genomes) es una base de datos biológica que permite relacionar genes, proteínas y enzimas con sus funciones y vías metabólicas. Se utiliza para comprender los procesos biológicos y metabólicos en los que participan los microorganismos o las células.
+
+En microbioma: permite identificar las posibles funciones metabólicas de las comunidades microbianas, como el metabolismo de carbohidratos, aminoácidos y lípidos.
+
+Los identificadores KO pertenecen a la base de datos KEGG Orthology
+
+Ejemplo
+
+Identificador	Significado
+K00001	Alcohol deshidrogenasa
+K00002	Función enzimática asociada a KEGG
+K00003	Función enzimática asociada a KEGG
+
+Es importante distinguir que los valores numéricos no representan directamente el número de bacterias ni la expresión genética medida experimentalmente.
+
+Son abundancias funcionales predichas a partir de los perfiles taxonómicos y de genomas de referencia
+
+```{r}
+ko_abundance_CCR <- read_tsv("../data/pred_metagenome_unstrat.tsv.gz")
+View(ko_abundance_CCR)
+```
+
+Ejecutar el comando tal como está y despues cambiar el daa_method (ALDEx2, DESeq2, edgeR, limma voom, metagenomeSeq, LinDA, Maaslin2, Lefser)
+
+ ### PROBAR CON DESeq2
+```{r}
+results <- ggpicrust2(
+  data = ko_abundance_CCR,
+  metadata = metadata,
+  group = "group",
+  pathway = "KO",
+  daa_method = "LinDA",
+  ko_to_kegg = TRUE,
+  x_lab = "pathway_name"
+)
+
+
+results[[1]]$plot
+
+head(results[[1]]$results)
+
+```
+
+
+```{r}
+# A method's plot is NULL when no pathways can be plotted.
+ggsave(
+  "../plot/ViasEnriquecidasKO.pdf",
+  plot = results[[1]]$plot,
+  width = 15,
+  height = 7
+)
+
+
+write.table(
+  results[[1]]$results,
+  file = "../data/EstadisticaPorIndividuo.tsv",
+  sep = "\t",
+  quote = FALSE,
+  row.names = FALSE
+)
+
+write.table(
+  results[[1]]$plot$data,
+  file = "../data/EstadisticaPorFuncion.tsv",
+  sep = "\t",
+  quote = FALSE,
+  row.names = FALSE
+)
+
+```
+
+
+MetaCyc es una base de datos que reúne información sobre rutas metabólicas, reacciones bioquímicas, enzimas y metabolitos de diferentes organismos. En el análisis de microbioma permite identificar y estudiar las posibles vías metabólicas que realizan las comunidades microbianas, como la síntesis y degradación de compuestos y el metabolismo energético.
+
+```{r}
+metacyc_abundance_CCR <- read_tsv("../data/path_abun_unstrat.tsv.gz")
+View(metacyc_abundance_CCR)
+```
+
+Análsiis usando metacyc
+
+```{r}
+metacyc_matrix <- tibble::column_to_rownames(metacyc_abundance_CCR, "pathway")
+
+metacyc_results <- pathway_daa(
+  abundance = metacyc_matrix, 
+  metadata = metadata,
+  group = "group", 
+  daa_method = "DESeq2"
+)
+
+```
+
+Anotación de las vías metabólicas, estadística y guardar los archivos para regraficación
+
+```{r}
+annotated_metacyc <- pathway_annotation(
+  pathway = "MetaCyc", 
+  daa_results_df = metacyc_results,
+  ko_to_kegg = FALSE
+)
+
+
+write.table(
+  annotated_metacyc,
+  file = "../data/annotated_metacyc.tsv",
+  sep = "\t",
+  quote = FALSE,
+  row.names = FALSE
+)
+```
+
+Se regraficaran sólo aquellas vías metabólicas con valor de p ajustado < 0.05
+
+```{r}
+sig_features <- unique(metacyc_results$feature[
+  !is.na(metacyc_results$p_adjust) & metacyc_results$ p_adjust < 0.05
+])
+
+if (length(sig_features) > 0) {
+
+  p_heatmap <- pathway_heatmap(
+    metacyc_matrix[sig_features, , drop = FALSE],
+    metadata,
+    group = "group"
+  )
+
+  ggsave(
+    "../plot/pathway_heatmap.tiff",
+    plot = p_heatmap,
+    width = 12,
+    height = 10,
+    dpi = 600,
+    compression = "lzw"
+  )
+}
+
+
+```
+
+Seleccionar rutas metabólicas significativas y extraer los datos que se usaron en el heatmap 
+
+```{r}
+# Seleccionar las rutas metabólicas significativas
+sig_features <- unique(metacyc_results$feature[
+  !is.na(metacyc_results$p_adjust) & metacyc_results$p_adjust < 0.05
+])
+
+if (length(sig_features) > 0) {
+
+  # Extraer los datos utilizados en el heatmap
+  heatmap_data <- metacyc_matrix[sig_features, , drop = FALSE]
+
+  # Exportar matriz en formato TXT (tabulado)
+  write_tsv(
+    as.data.frame(heatmap_data) %>%
+      rownames_to_column("Pathway"),
+    "../data/pathway_heatmap_data.tsv"
+  )
+}
+```
+
+
+Regraficando MetaCyc, importar datos
+
+```{r}
+rg <- read.table("../data/pathway_heatmap_data_annotated.tsv", sep = "\t", header = TRUE, row.names=1)
+View(rg)
+```
+
+
+Realizar una primera prueba
+
+```{r}
+Heatmap(rg)
+```
+
+Generar las anotaciones (bottom annotation)
+
+```{r}
+bottom_annotation <- metadata
+group <- bottom_annotation$group
+
+
+  
+ba1 = HeatmapAnnotation(
+  group = group,
+  col = list(
+    group = c(
+      "Normal" = "blue",
+      "Tumor" = "red"
+    )
+  ),
+
+  
+  #gp = gpar(col = "white"),
+  annotation_name_side = "left",
+  # na_col = "gray95",
+  simple_anno_size = unit(3.5, "mm"),
+  gap = unit(0.25, "mm"),# Para separar las gràficas
+  border=T)
+
+```
+
+
+Guardar el heatmap
+
+```{r}
+
+pdf("../plot/heatmap_metacyc.pdf", width = 6, height = 4)  
+
+Heatmap(rg,
+        name = "Z-score", 
+        row_names_gp = gpar(fontsize = 6),
+        column_names_gp = gpar(fontsize = 6),
+        bottom_annotation = ba1)
+
+dev.off()
+
+```
+
+
+
+
+
